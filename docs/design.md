@@ -53,8 +53,8 @@ See [`diagrams/bump.mmd`](diagrams/bump.mmd).
 These are worth listing because the first five were found by independent verification passes, not by the author
 of the scripts:
 
-- Two bumps at once produced duplicate changelog entries and two tags on one commit. Fix: the lock, unique temp
-  files plus rename, and verification before and after.
+- Two bumps at once produced a duplicated changelog entry and a tag whose commit did not match its changelog
+  entry. Fix: the lock, unique temp files plus rename, and verification before and after.
 - Renaming a gated file made the gate miss it (git reported the new path only). Fix: `--no-renames`.
 - Emptying the gate list in the same bump opened the gate. Fix: the gate files are themselves always gated.
 - A title containing `· v9 ·` confused changelog parsing and left a version marked as broken. Fix: reject it up front.

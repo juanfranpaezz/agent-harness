@@ -7,9 +7,10 @@ See [`diagrams/wave.mmd`](diagrams/wave.mmd).
 ## Why not just more builders
 
 Parallel builders multiply output and multiply unverified claims at the same rate. In the wave this pattern comes
-from, 4 of 11 deliverables should not have been applied as delivered, and each builder had reported its own work as
-finished and tested. None of them was lying: one had tested with its own 30 samples, one had read the rules before a
-change. A second pass by the same session would have found the same result again.
+from, 4 of 11 deliverables should not have been applied as delivered. Three of those builders had reported their own
+work as finished and tested. None of them was lying: one had tested with its own 30 samples, one had read the rules
+before a change. A second pass by the same session would have found the same result again. The fourth had not
+finished at all, and its folder could have been read as a delivery.
 
 ## Roles
 

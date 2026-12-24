@@ -2,6 +2,13 @@
 
 Newest first. This is the changelog of the harness itself; an adopting project's rules have their own in `rules/CHANGELOG.md`.
 
+## 0.1.2 · 2026-12-24
+
+Two sentences in `docs/` corrected after a second independent audit. No change in behaviour.
+
+- `docs/wave-pattern.md`: three of the four stopped deliverables had been reported as finished and tested; the fourth had not finished.
+- `docs/design.md`: concurrent bumps produced a duplicated changelog entry and a tag whose commit did not match its entry (not two tags on one commit).
+
 ## 0.1.1 · 2026-12-24
 
 Corrections after an independent audit of 0.1.0. No change in behaviour.
