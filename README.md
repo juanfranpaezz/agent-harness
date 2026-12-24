@@ -4,8 +4,6 @@
 
 Small on purpose: bash, git and the Python standard library. No dependencies, no network code, no LLM calls. It works with any agent you can point at a folder and a brief.
 
-[![tests](https://github.com/juanfranpaezz/agent-harness/actions/workflows/tests.yml/badge.svg)](https://github.com/juanfranpaezz/agent-harness/actions/workflows/tests.yml)
-
 ## The problem
 
 One agent in one session is easy to supervise. Several agents working in parallel for days are not. These are the failures this repo is built against. Most of them showed up, in use or under test, in the project it was extracted from (see [Results from real use](#results-from-real-use)):

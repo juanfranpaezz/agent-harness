@@ -26,4 +26,4 @@ First public version: a generalised rewrite of a harness used in a private proje
 - `preflight.py` and `outbox.py`: checks before an outward action, and approval bound to content hash and rules version.
 - `wave.py`: scaffold and audit of the builders → verifier → consolidator pattern, with templates.
 - `claim.sh`: advisory locks with expiry for shared resources.
-- Invented example project, a 14-step quickstart, 64 versioning checks and 42 tool tests, CI workflow.
+- Invented example project, a 14-step quickstart, 64 versioning checks and 42 tool tests.
