@@ -1,0 +1,55 @@
+{
+  "about": "Machine-checkable form of rules.md. Every entry cites the rule it enforces; the tools refuse to run if an ID here is missing or retired there.",
+  "stages": ["draft", "checked", "approved", "sent", "rejected"],
+  "line_rules": [
+    {
+      "id": "MSG-2",
+      "severity": "ERROR",
+      "outbound": true,
+      "applies_to": ["*.msg.md", "drafts/*"],
+      "pattern": "\\b(leads?|synergy|leverage|webhook|backend|API|SLA|downtime window|stakeholders?)\\b",
+      "flags": "i",
+      "message": "internal jargon in a customer-facing text",
+      "fix": "say it in plain words"
+    },
+    {
+      "id": "MNY-1",
+      "severity": "ERROR",
+      "outbound": true,
+      "pattern": "\\b(refund(s|ed)?|credit(s|ed)?|discount(s|ed)?|free of charge|compensat\\w+)\\b|[$€£]\\s?\\d",
+      "flags": "i",
+      "message": "money promise written by an agent",
+      "fix": "remove it and flag the case for a person"
+    },
+    {
+      "id": "ACT-2",
+      "severity": "WARNING",
+      "pattern": "\\b(auto-?repl(y|ies)|the (bot|agent) (answers|replies to) (the )?customers?)\\b",
+      "flags": "i",
+      "message": "sounds like an agent answering a customer",
+      "fix": "alert a person and leave a draft"
+    }
+  ],
+  "preflight": {
+    "min_words": 40,
+    "max_words": 120,
+    "max_subject": 70,
+    "footer": "Questions? Just reply to this message.",
+    "max_batch": 20,
+    "allowed_domains": ["example.com", "example.org"],
+    "rule_ids": {
+      "EMPTY": "MSG-3",
+      "TOO_SHORT": "MSG-3",
+      "TOO_LONG": "MSG-3",
+      "FOOTER": "MSG-1",
+      "PLACEHOLDER": "MSG-4",
+      "WRONG_NAME": "MSG-5",
+      "OTHER_NAME": "MSG-5",
+      "SUBJECT": "MSG-6",
+      "VOLUME": "VOL-1",
+      "DUPLICATE_RECIPIENT": "VOL-2",
+      "RECIPIENT": "VOL-3",
+      "DOMAIN": "VOL-3"
+    }
+  }
+}

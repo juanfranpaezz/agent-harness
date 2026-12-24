@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> draft
+  draft --> rejected: preflight fails (rule ID + fix)
+  draft --> awaiting_approval: prepare · preflight passes · SHA-256 frozen
+  awaiting_approval --> approved: a listed person confirms the hash
+  awaiting_approval --> draft: content edited · prepare again
+  approved --> draft: content or rules version changed
+  approved --> sent: send · re-checks hash, rules version, preflight
+  approved --> partially_sent: sender failed · stop, a person decides
+  sent --> [*]

@@ -1,0 +1,16 @@
+flowchart TD
+  start["bump-version.sh what why"] --> lock{"lock free<br/>within 120 s?"}
+  lock -->|no| stop1["stop · nothing changed"]
+  lock -->|yes| who{"caller is the writer<br/>of the last sealed version?"}
+  who -->|no| stop2["stop · leave a proposal instead"]
+  who -->|yes| hist{"history adds up<br/>before starting?"}
+  hist -->|no| stop3["stop · fix history first"]
+  hist -->|yes| gated{"touches a path in<br/>NEEDS-HUMAN?"}
+  gated -->|yes, no listed approver| stop4["stop · a person approves this"]
+  gated -->|no, or approved| stamp["stamp vN+1 on every artifact<br/>prepend changelog entry"]
+  stamp --> check{"check.py rules<br/>passes?"}
+  check -->|no| undo["restore the stamped files<br/>keep the author's edits · no version"]
+  check -->|yes| commit["commit + tag rules-vN+1"]
+  commit --> verify{"history adds up<br/>after?"}
+  verify -->|no| alarm["exit 3 · do not push<br/>prints how to undo"]
+  verify -->|yes| done["OK rules vN+1"]

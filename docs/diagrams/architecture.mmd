@@ -1,0 +1,26 @@
+flowchart TB
+  human["Human maintainer<br/>approves money, external text, volume"]
+  subgraph truth["rules/ · one versioned source of truth"]
+    rules["rules.md<br/>rules with stable IDs"]
+    checks["checks.json<br/>machine-checkable form"]
+    log["CHANGELOG.md<br/>newest first, who approved"]
+  end
+  writer["Single writer<br/>bump-version.sh"]
+  builders["Builders in parallel<br/>one folder each"]
+  verifier["Independent verifier<br/>fresh context"]
+  consolidator["Consolidator<br/>one summary"]
+  gate["preflight + outbox<br/>prepare, then stop"]
+  out["Outside world"]
+
+  human -->|signs gated changes| writer
+  writer -->|seal: stamp, log, check, commit, tag| truth
+  truth -->|read rules vN| builders
+  truth -->|read rules vN| verifier
+  builders -->|artifacts + claims| verifier
+  verifier -->|verdict per builder| consolidator
+  consolidator -->|decisions only a person can make| human
+  consolidator -->|proposed rule changes| writer
+  consolidator -->|approved work| gate
+  checks -->|every failure cites a rule ID| gate
+  human -->|approves the exact batch| gate
+  gate -->|only then| out

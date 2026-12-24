@@ -1,0 +1,8 @@
+flowchart LR
+%% rules v0 · unversioned
+  draft(["draft"]) -->|preflight passes| checked(["checked"])
+  draft -->|preflight fails| rejected(["rejected"])
+  checked -->|a person approves the exact batch| approved(["approved"])
+  checked -->|a person says no| rejected
+  approved -->|sender runs once| sent(["sent"])
+  approved -->|batch or rules changed| draft

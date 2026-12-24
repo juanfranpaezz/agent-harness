@@ -1,0 +1,15 @@
+# Changelog
+
+Newest first. This is the changelog of the harness itself; an adopting project's rules have their own in `rules/CHANGELOG.md`.
+
+## 0.1.0 · 2026-12-24
+
+First public version: a generalised rewrite of a harness used in a private project.
+
+- Versioning: `bump-version.sh`, `verify-history.sh`, `rollback.sh`, `read-rules.sh`, with a per-repository lock.
+- Single writer and human gate on listed paths, with trust anchored at the last sealed version.
+- `check.py`: structural check of the rules directory and scan of work products against machine-checkable rules.
+- `preflight.py` and `outbox.py`: checks before an outward action, and approval bound to content hash and rules version.
+- `wave.py`: scaffold and audit of the builders → verifier → consolidator pattern, with templates.
+- `claim.sh`: advisory locks with expiry for shared resources.
+- Invented example project, a 14-step quickstart, 64 versioning checks and 42 tool tests, CI workflow.

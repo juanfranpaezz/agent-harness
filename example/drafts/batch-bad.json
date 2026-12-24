@@ -1,0 +1,40 @@
+{
+  "batch_id": "notices-002",
+  "drafts": [
+    {
+      "id": "n-001",
+      "to": "owner@northwind.example.com",
+      "name": "Northwind Bakery",
+      "subject": "Planned maintenance on Saturday morning",
+      "body": "Hello Northwind Bakery,\n\nWe will be doing planned maintenance on your booking page this Saturday from 6:00 to 7:00 in the morning. During that time the booking page will show a short notice and new bookings will be saved and confirmed as soon as the work is finished. Your existing bookings are safe. Nothing changes on your side and you do not need to do anything.\n\nThank you for your patience.\nExample Co support\n\nQuestions? Just reply to this message."
+    },
+    {
+      "id": "n-102",
+      "to": "hello@harbor-dental.example.org",
+      "name": "Harbor Dental",
+      "subject": "Re: your booking page",
+      "body": "Hello Northwind Bakery,\n\nWe will be doing planned maintenance on your booking page this Saturday. During that time the booking page will show a short notice and new bookings will be saved and confirmed as soon as the work is finished. Your existing bookings are safe. Nothing changes on your side and you do not need to do anything.\n\nThank you for your patience.\nExample Co support\n\nQuestions? Just reply to this message."
+    },
+    {
+      "id": "n-103",
+      "to": "office@lakeside-repairs.example.com",
+      "name": "Lakeside Repairs",
+      "subject": "Maintenance on Monday",
+      "body": "Hello Lakeside Repairs,\n\nWe will update the backend on {date}. As an apology you will get a 10% discount next month.\n\nExample Co support"
+    },
+    {
+      "id": "n-104",
+      "to": "owner@northwind.example.com",
+      "name": "Northwind Bakery",
+      "subject": "Second notice about Saturday",
+      "body": "Hello Northwind Bakery,\n\nA reminder that we will be doing planned maintenance on your booking page this Saturday from 6:00 to 7:00 in the morning. During that time the booking page will show a short notice and new bookings will be saved and confirmed as soon as the work is finished. Your existing bookings are safe. Nothing changes on your side and you do not need to do anything.\n\nThank you for your patience.\nExample Co support\n\nQuestions? Just reply to this message."
+    },
+    {
+      "id": "n-105",
+      "to": "someone@real-company.test",
+      "name": "Real Company",
+      "subject": "Planned maintenance on Saturday morning",
+      "body": "Hello Real Company,\n\nWe will be doing planned maintenance on your booking page this Saturday from 6:00 to 7:00 in the morning. During that time the booking page will show a short notice and new bookings will be saved and confirmed as soon as the work is finished. Your existing bookings are safe. Nothing changes on your side and you do not need to do anything.\n\nThank you for your patience.\nExample Co support\n\nQuestions? Just reply to this message."
+    }
+  ]
+}

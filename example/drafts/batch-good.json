@@ -1,0 +1,26 @@
+{
+  "batch_id": "notices-001",
+  "drafts": [
+    {
+      "id": "n-001",
+      "to": "owner@northwind.example.com",
+      "name": "Northwind Bakery",
+      "subject": "Planned maintenance on Saturday morning",
+      "body": "Hello Northwind Bakery,\n\nWe will be doing planned maintenance on your booking page this Saturday from 6:00 to 7:00 in the morning. During that time the booking page will show a short notice and new bookings will be saved and confirmed as soon as the work is finished. Your existing bookings are safe. Nothing changes on your side and you do not need to do anything.\n\nThank you for your patience.\nExample Co support\n\nQuestions? Just reply to this message."
+    },
+    {
+      "id": "n-002",
+      "to": "hello@harbor-dental.example.org",
+      "name": "Harbor Dental",
+      "subject": "Your booking page moves to a faster server on Sunday",
+      "body": "Hello Harbor Dental,\n\nWe are moving your booking page to a faster server this Sunday between 5:00 and 6:00 in the morning. During that time the booking page will show a short notice and new bookings will be saved and confirmed as soon as the work is finished. Your patients will keep using the same link. Nothing changes on your side and you do not need to do anything.\n\nThank you for your patience.\nExample Co support\n\nQuestions? Just reply to this message."
+    },
+    {
+      "id": "n-003",
+      "to": "office@lakeside-repairs.example.com",
+      "name": "Lakeside Repairs",
+      "subject": "Short maintenance on Monday before opening hours",
+      "body": "Hello Lakeside Repairs,\n\nWe will be updating your booking page on Monday from 5:30 to 6:00 in the morning, before you open. During that time the booking page will show a short notice and new bookings will be saved and confirmed as soon as the work is finished. Your calendar stays exactly as it is. Nothing changes on your side and you do not need to do anything.\n\nThank you for your patience.\nExample Co support\n\nQuestions? Just reply to this message."
+    }
+  ]
+}

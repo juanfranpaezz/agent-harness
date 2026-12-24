@@ -1,0 +1,14 @@
+flowchart LR
+  brief["Briefs<br/>pinned to rules vN"] --> a["builder a"]
+  brief --> b["builder b"]
+  brief --> c["builder c"]
+  a --> art["Artifacts<br/>+ REPORT.md (claims)"]
+  b --> art
+  c --> art
+  art --> v["Verifier<br/>fresh context<br/>re-runs from the artifact"]
+  v --> ver["VERIFICATION.md<br/>APPLY / DO NOT APPLY / NO DELIVERY"]
+  ver --> k["Consolidator<br/>re-runs what passed<br/>applies specified fixes"]
+  k --> sum["SUMMARY.md<br/>decision first"]
+  sum --> h["Human decides"]
+  sum -.->|proposed rule changes| w["Single writer<br/>seals rules vN+1"]
+  w -.-> brief

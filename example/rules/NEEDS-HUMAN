@@ -1,0 +1,4 @@
+# Path regexes (from the repo root). A version that touches one of these needs --approved-by <someone in APPROVERS>.
+# Money, external text and volume live in these two files. This file, APPROVERS and WRITER are always gated.
+^rules/rules\.md$
+^rules/checks\.json$
