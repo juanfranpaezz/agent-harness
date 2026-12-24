@@ -64,7 +64,7 @@ flowchart TB
 
 ## Quickstart (5 minutes)
 
-Needs Linux with `bash`, `git`, `python3` (3.8+) and `flock` (util-linux). Nothing to install.
+Needs Linux with `bash`, `git`, `python3` (tested on 3.14 only) and `flock` (util-linux). Nothing to install.
 
 ```bash
 git clone https://github.com/juanfranpaezz/agent-harness
@@ -72,6 +72,8 @@ cd agent-harness
 bash example/quickstart.sh     # 14 steps in a throwaway repo, a few seconds
 bash tests/run.sh              # 64 versioning checks + 42 tool tests + the quickstart end to end
 ```
+
+Can those tests fail? `python3 tests/mutations.py` switches off one control at a time (the single-writer check, the human gate, the lock, the hash comparison after approval and 13 more) in a throwaway copy and runs the whole suite on each: 17 of 17 are caught. The first run caught 16; the survivor exposed a test that accepted a crash as a pass, and that test is now stricter. These are 17 hand-picked mutations, not a coverage number.
 
 The quickstart copies an invented example project (a fictional "Example Co" whose agents draft maintenance notices for a person to approve) into a temporary git repo and shows each control doing its job. Most steps are the harness saying no:
 
@@ -175,19 +177,19 @@ More detail, including what was deliberately left out: [`docs/design.md`](docs/d
 
 ## Results from real use
 
-This repo is a generalised rewrite of a harness I built and ran in a private project in December 2026, where several agent sessions prepared customer-facing text and operational scripts for one human decision-maker. The private repo stays private; the numbers below come from its verification reports and are stated as they were measured there. They describe the original scripts and process, not this rewrite.
+This repo is a generalised rewrite of a harness I built and ran in a private project in December 2026, where several agent sessions prepared outbound text and operational scripts for one human decision-maker. The private repo stays private; the numbers below come from its verification reports and are stated as they were measured there. They describe the original scripts and process, not this rewrite.
 
 - **One wave: 11 builder sessions in parallel, 1 verifier, 1 consolidator.** The verifier returned **4 "do not apply"** verdicts out of 11:
   - A builder reported 30 of 30 passing. That was true for its own 30 samples. The verifier ran the same generator against 150 real records: **8 passed, 142 failed** the preflight.
   - **34 of 85** texts in another deliverable used a term banned by a plain-language rule that had been added that same night.
-  - One customer-facing template was missing two required lines.
+  - One outbound template was missing two required lines.
   - One session had not finished (its README still said "in progress"); it was recorded as "no delivery" instead of being read as done.
 - The verifier also opened 23 factual claims at their source: 22 matched, 1 could not be checked and was reported as not verified.
 - The consolidator re-ran everything in a clean clone before summarising: 10 of 10 test runs passed and the 4 "do not apply" verdicts still held.
-- **The versioning scripts went through the same loop.** Before the fix, two bumps at the same time broke the history in 3 of 3 runs. After it, an independent verifier reported **23 pass, 2 fail, 7 warnings**. The 2 failures were new holes in the human gate that the builder had not found: renaming a gated file, or emptying the gate list in the same bump, let a change through without approval. Both are closed here and have tests (`attempts to walk around the gate` in [`tests/test_versioning.sh`](tests/test_versioning.sh)).
+- **The versioning scripts went through the same loop.** Before the fix, two bumps at the same time broke the history in 3 of 3 runs. After it, an independent verifier reported **23 pass, 2 fail, 7 warnings**. The 2 failures were new holes that the builder had not found: the human gate could be bypassed (by renaming a gated file, or by emptying the gate list in the same bump), and a title containing `· v9 ·` left a version marked as broken. Both are closed here and have tests in [`tests/test_versioning.sh`](tests/test_versioning.sh).
 - 41 path-escape attempts against the claim script (`../`, absolute paths, symlinks, injected arguments): 0 writes outside its folder.
-- **The consistency check on a real tree:** 206 files scanned against 27 line rules produced 501 findings (247 errors, 254 warnings). Its own second version found three bugs in the first one, including a total that said 401 when the real count was 392.
-- **The check also stopped its own author.** The first real bump was blocked by 5 backup copies (`.bak`) sitting in the rules folder. Annoying, and correct: those were five more places where a stale rule could be read.
+- **The consistency check on a real tree:** 206 files scanned against 27 line rules plus jargon and schedule checks produced 501 findings (247 errors, 254 warnings). Its own second version found three bugs in the first one, including a total that said 401 when the real count was 392.
+- **The check also stopped its own author.** The first real bump was blocked by 5 backup copies (`.bak`) sitting in the rules folder.
 
 What this evidence does not show: it is one project, a few days, one person. There is no measurement of long-term effect and no comparison against running without the harness.
 
@@ -213,7 +215,7 @@ bin/            the harness: 5 bash scripts for versioning and claims, 4 python 
 example/        an invented project to run it against, and quickstart.sh
 templates/      briefs for builder, verifier, consolidator; report and verification templates
 docs/           design notes, the wave pattern, Mermaid diagram sources
-tests/          bash tests/run.sh runs everything
+tests/          bash tests/run.sh runs everything; mutations.py checks that the tests can fail
 ```
 
 ## License

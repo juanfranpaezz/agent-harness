@@ -77,7 +77,7 @@ class CheckRules(Case):
         self.append("rules/AGENTS.md", "\n14. See VOL-9.\n")
         rc, out = self.check()
         self.assertEqual(rc, 1)
-        self.assertIn("VOL-9", out)
+        self.assertIn("AGENTS.md cites VOL-9, which rules.md does not define", out)   # the finding, not a crash that names the ID
 
     def test_unknown_prefix_is_not_a_reference(self):
         self.append("rules/AGENTS.md", "\n14. Files are UTF-8 and hashed with SHA-256.\n")

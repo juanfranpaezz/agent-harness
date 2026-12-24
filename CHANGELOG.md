@@ -2,6 +2,13 @@
 
 Newest first. This is the changelog of the harness itself; an adopting project's rules have their own in `rules/CHANGELOG.md`.
 
+## 0.1.1 · 2026-12-24
+
+Corrections after an independent audit of 0.1.0. No change in behaviour.
+
+- README: the two failures found in the versioning scripts are described as they were reported; a few statements narrowed to what was measured (Python version tested, what the consistency check scanned).
+- `tests/mutations.py`: 17 mutations, each switching off one control, to show the tests can fail. One test that accepted a crash as a pass was made stricter.
+
 ## 0.1.0 · 2026-12-24
 
 First public version: a generalised rewrite of a harness used in a private project.
